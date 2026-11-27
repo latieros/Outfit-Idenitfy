@@ -2,7 +2,7 @@
 // The catalog lives in chrome.storage.local so the right-click panel and this page share it.
 (async () => {
   const $ = (id) => document.getElementById(id);
-  const KEYS = ["oti.history", "oti.fmt", "oti.minConf", "oti.preset", "oti.presetOverrides"];
+  const KEYS = ["oti.history", "oti.deleted", "oti.fmt", "oti.minConf", "oti.preset", "oti.presetOverrides"];
   const cache = await chrome.storage.local.get(KEYS);
 
   async function showModel() {

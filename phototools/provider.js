@@ -24,7 +24,7 @@
   // Its content script answers on this page; then the catalog, pictures and a few choices live in the
   // extension's storage, shared with the right-click panel and the extension's own copy of the tool.
   let bridge = null;
-  const KEYS = ["oti.history", "oti.fmt", "oti.minConf", "oti.preset", "oti.presetOverrides", "oti.settings"];
+  const KEYS = ["oti.history", "oti.deleted", "oti.fmt", "oti.minConf", "oti.preset", "oti.presetOverrides", "oti.settings"];
   function connectBridge() {
     if (inClaude || !document.documentElement.dataset.otiBridge) return Promise.resolve(null);
     return new Promise((resolve) => {

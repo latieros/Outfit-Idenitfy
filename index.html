@@ -356,7 +356,8 @@
         <input type="search" id="catSearch" placeholder="search name, labels, notes, source, tags" style="flex:1 1 180px">
         <span id="catViews"><button class="small on" data-view="all">all</button> <button class="small" data-view="fav">★</button> <button class="small" data-view="try">to try</button> <button class="small" data-view="done">done</button></span>
         <button class="small" id="selectCat" title="Pick several outfits to delete">Select</button>
-        <button class="small" id="exportCat">Export</button>
+        <button class="small" id="exportCat" title="Save the whole catalog as a file, to back it up or move it to another computer">Export</button>
+        <label class="chk small-chk" title="Put the kept pictures in the file too, so the Map and the big photo work on the other computer. Makes the file bigger."><input type="checkbox" id="exportPics" checked> with pictures</label>
         <label class="small" style="margin:0"><input type="file" id="importCat" accept="application/json" hidden><button class="small" type="button" id="importBtn">Import</button></label>
       </div>
       <div class="row tight selbar" id="selBar" hidden>
@@ -366,7 +367,7 @@
         <button class="small" id="selCancel" type="button">Done</button>
       </div>
       <div class="catalog" id="catalog"></div>
-      <p class="tiny">Saved in this browser only. Export to keep a backup or move between devices; exports carry the tags and thumbnails, not the full pictures.</p>
+      <p class="tiny">Saved in this browser only. To use it on another computer, export here and import there. Importing only adds what is new: outfits you don't have yet, newer changes to ones you do, and outfits deleted on the other computer. Nothing you have is duplicated.</p>
     </div>
 
     <div class="tab stack" data-tab="settings" hidden>

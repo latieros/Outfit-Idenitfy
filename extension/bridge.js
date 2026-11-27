@@ -2,7 +2,7 @@
 // the right-click panel and the bundled page all work from one catalog (and the website can use the
 // extension's API key when none is entered there). Only the page itself can talk to it.
 (() => {
-  const KEYS = ["oti.history", "oti.fmt", "oti.minConf", "oti.preset", "oti.presetOverrides", "oti.settings"];
+  const KEYS = ["oti.history", "oti.deleted", "oti.fmt", "oti.minConf", "oti.preset", "oti.presetOverrides", "oti.settings"];
   const post = (m) => window.postMessage(Object.assign({ otiBridge: true }, m), location.origin);
   document.documentElement.dataset.otiBridge = chrome.runtime.getManifest().version;   // tells the page not to wait for nothing
   const snapshot = chrome.storage.local.get(KEYS);
