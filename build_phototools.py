@@ -27,8 +27,10 @@ def between(text, start, end):
     return text[i:text.index(end, i)]
 
 
-# ---- shared head: everything up to the end of the light/dark switch script, with our own title
-head = ref[:ref.index('})();</script>', ref.index('<script id="pt-theme-js">')) + len('})();</script>')]
+# ---- shared head: everything up to the end of the light/dark switch script, and the All tools menu block after it
+# when the suite has one, with our own title
+end_tag = '<script id="pt-switch-js">' if '<script id="pt-switch-js">' in ref else '<script id="pt-theme-js">'
+head = ref[:ref.index('})();</script>', ref.index(end_tag)) + len('})();</script>')]
 head = re.sub(r"<title>[^<]*</title>", "<title>Outfit Tags</title>", head, count=1)
 
 # ---- shared header styles (.top, .brand, .switch) from the reference page
@@ -78,9 +80,9 @@ css = TOKENS + top_css + "\n" + own_css + PHONE
 # ---- header: the suite's switcher with this tool added and marked current
 nav = re.search(r'<nav class="switch".*?</nav>', ref, re.S).group(0)
 nav = nav.replace(' aria-current="page"', "")
-if LINK not in nav:
+if f'href="{PAGE}"' not in nav:                     # older suites without this tool in their switcher
     nav = nav.replace("</nav>", LINK + "</nav>")
-nav = nav.replace(LINK, f'<a href="{PAGE}" aria-current="page">Outfits</a>')
+nav = re.sub(rf'<a href="{re.escape(PAGE)}"', f'<a href="{PAGE}" aria-current="page"', nav, count=1)
 header = f'''<header class="top">
   <h1 class="brand">Outfit <span>Tags</span></h1>
   {nav}
